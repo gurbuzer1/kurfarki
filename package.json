@@ -1,0 +1,12 @@
+{
+  "name": "kurfarki",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Yurt disi harcamada uygulanan kuru ECB referans kuruyla karsilastirir. Cevrimdisi.",
+  "scripts": {
+    "test": "node core/hesap.test.mjs",
+    "start": "npx --yes http-server -p 5353 -c-1 .",
+    "veri": "node data/cek.mjs"
+  }
+}

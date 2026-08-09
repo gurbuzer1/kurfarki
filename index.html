@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kur farkı — bankan ne kadar aldı?</title>
+<style>
+  :root{--zemin:#0f1114;--kart:#171a20;--cizgi:#262b34;--metin:#e7e9ee;--soluk:#98a1b0;
+        --kotu:#f87171;--iyi:#4ade80;--notr:#60a5fa;--uyari:#fbbf24;--r:14px}
+  @media (prefers-color-scheme: light){:root{--zemin:#f5f6f9;--kart:#fff;--cizgi:#e3e6ec;--metin:#141821;--soluk:#5a6472}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--zemin);color:var(--metin);
+       font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+       padding:max(16px,env(safe-area-inset-top)) 16px 44px;max-width:620px;margin-inline:auto}
+  h1{font-size:22px;margin:0 0 4px;letter-spacing:-.02em}
+  .alt{color:var(--soluk);font-size:14px;margin:0 0 18px}
+  .kart{background:var(--kart);border:1px solid var(--cizgi);border-radius:var(--r);padding:16px;margin-bottom:14px}
+  label{display:block;font-size:13px;color:var(--soluk);margin:12px 0 6px;font-weight:600}
+  label:first-child{margin-top:0}
+  input,select{width:100%;padding:12px;font:inherit;font-size:16px;background:var(--zemin);
+    color:var(--metin);border:1px solid var(--cizgi);border-radius:10px}
+  input:focus,select:focus{outline:2px solid var(--notr);outline-offset:1px}
+  .ikili{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:480px){.ikili{grid-template-columns:1fr 1fr}}
+  .ucler{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+  button{width:100%;padding:13px;font:inherit;font-weight:650;border:0;border-radius:11px;
+    background:var(--notr);color:#06111f;cursor:pointer;margin-top:16px;min-height:44px}
+  .tutar{font-size:32px;font-weight:750;letter-spacing:-.03em;margin:4px 0 2px}
+  .tutar.kotu{color:var(--kotu)} .tutar.iyi{color:var(--iyi)}
+  .rozet{display:inline-block;font-size:12px;font-weight:650;padding:3px 9px;border-radius:999px;
+    border:1px solid var(--cizgi);color:var(--soluk)}
+  .rozet.kotu{color:var(--kotu);border-color:#4a2626}
+  .rozet.iyi{color:var(--iyi);border-color:#254a30}
+  .satir{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--cizgi);font-size:14px}
+  .satir span:first-child{color:var(--soluk)}
+  .satir b{font-variant-numeric:tabular-nums}
+  .neden{margin:14px 0 0;padding:0;list-style:none;font-size:13px;color:var(--soluk)}
+  .neden li{padding:7px 0;border-top:1px solid var(--cizgi);line-height:1.5}
+  .uyari{border-left:3px solid var(--uyari);background:#1d1a10;padding:11px 13px;border-radius:0 10px 10px 0;font-size:13px;margin-top:12px}
+  @media (prefers-color-scheme: light){.uyari{background:#fdf6e3}}
+  .feragat{font-size:12px;color:var(--soluk);margin-top:22px;line-height:1.6}
+  .gizli{display:none}
+</style>
+</head>
+<body>
+  <h1>Kur farkı</h1>
+  <p class="alt">Yurt dışı harcamanda bankan hangi kuru uyguladı ve bu, o günün
+    <b>ECB referans kurundan</b> ne kadar saptı? Hesap cihazında yapılır —
+    hiçbir veri dışarı çıkmaz.</p>
+
+  <div class="kart">
+    <label for="tarih">Harcama tarihi</label>
+    <input id="tarih" type="date">
+
+    <label for="tutar">Harcadığın tutar</label>
+    <div class="ucler">
+      <input id="tutar" type="number" inputmode="decimal" min="0" step="0.01" placeholder="örn. 100">
+      <select id="harcamaParasi" disabled><option>…</option></select>
+    </div>
+
+    <label for="odenen">Hesabından çıkan tutar</label>
+    <div class="ucler">
+      <input id="odenen" type="number" inputmode="decimal" min="0" step="0.01" placeholder="ekstrende yazan">
+      <select id="hesapParasi" disabled><option>…</option></select>
+    </div>
+
+    <label for="aylik">Ayda kaç kez böyle harcıyorsun? (isteğe bağlı)</label>
+    <input id="aylik" type="number" inputmode="numeric" min="0" placeholder="örn. 3">
+
+    <button id="hesapla" disabled>Farkı hesapla</button>
+    <p class="neden" id="durum" style="border:0;padding-top:10px">Kurlar yükleniyor…</p>
+  </div>
+
+  <div class="kart gizli" id="sonuc"></div>
+
+  <p class="feragat" id="feragat"></p>
+
+  <script type="module" src="./web/app.mjs"></script>
+</body>
+</html>
